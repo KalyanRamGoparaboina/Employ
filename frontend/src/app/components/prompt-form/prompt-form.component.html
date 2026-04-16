@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="header">
+    <a routerLink="/" class="btn">&larr; Back</a>
+    <h1>Create New Prompt</h1>
+  </div>
+
+  <div class="glass-card form-card">
+    <form [formGroup]="promptForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" type="text" formControlName="title" placeholder="e.g., Cyberpunk Cityscape">
+        <div *ngIf="promptForm.get('title')?.invalid && promptForm.get('title')?.touched" class="error">
+          Title must be at least 3 characters.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Prompt Content</label>
+        <textarea id="content" formControlName="content" rows="6" placeholder="Describe the image in detail..."></textarea>
+        <div *ngIf="promptForm.get('content')?.invalid && promptForm.get('content')?.touched" class="error">
+          Content must be at least 20 characters.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="complexity">Complexity (1-10)</label>
+        <div class="slider-container">
+          <input id="complexity" type="range" formControlName="complexity" min="1" max="10" step="1">
+          <span class="val">{{ promptForm.get('complexity')?.value }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" [disabled]="promptForm.invalid || submitting">
+          {{ submitting ? 'Saving...' : 'Create Prompt' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+.detail-card {
+  padding: 2.5rem;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.detail-header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.views {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.complexity-badge {
+  display: inline-block;
+  margin-bottom: 2rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  font-weight: 500;
+}
+
+.content-box {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-meta {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}

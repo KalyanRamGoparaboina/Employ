@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="header">
+    <h1>AI Prompt Library</h1>
+    <a routerLink="/add" class="btn btn-primary">+ Create Prompt</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading prompts...</div>
+
+  <div class="prompt-grid" *ngIf="!loading">
+    <div *ngFor="let prompt of prompts" class="glass-card prompt-card" [routerLink]="['/prompts', prompt.id]">
+      <h3>{{ prompt.title }}</h3>
+      <div class="meta">
+        <span class="complexity">Complexity: {{ prompt.complexity }}/10</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && prompts.length === 0" class="empty">
+    No prompts found. Create your first one!
+  </div>
+</div>
